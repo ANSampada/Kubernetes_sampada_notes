@@ -1,1 +1,78 @@
+Step 1: Docker CLI
 
+Receives your command.
+Understands that you want to build a Docker image.
+Converts the command into an HTTP API request.
+
+Step 2: REST API
+
+Acts as a communication interface between Docker CLI and Docker Daemon.
+Passes the HTTP request to the Docker Daemon.
+
+Step 3: Docker Daemon
+
+Receives the API request.
+Processes the build request.
+Builds the Docker image using the Dockerfile and build context.
+
+Step 4: Docker Run
+You execute:
+
+docker run -d -p 8080:80 myapp
+
+Docker CLI:
+
+Receives your command.
+Understands that you want to create and run a container.
+Converts the command into HTTP API requests.
+REST API:
+
+Defines how the requests are communicated to the Docker Daemon.
+Docker Daemon:
+
+Receives the API requests.
+Checks whether the myapp image is available locally.
+Creates a container from the image.
+Starts the container.
+✅ Result: Your application is running inside a Docker container.
+
+Step 5: Docker Push
+You execute:
+
+docker push myusername/myapp:latest
+
+Docker CLI:
+
+Receives your command.
+Understands that you want to upload an image to a registry.
+Converts the command into an HTTP API request.
+REST API:
+
+Defines how the request is communicated to the Docker Daemon.
+Docker Daemon:
+
+Receives the API request.
+Finds the specified image locally.
+Connects to Docker Hub (or another configured registry).
+Uploads the image layers to the registry.
+✅ Result: Your Docker image is available in Docker Hub.
+
+Important: Before pushing, you need to tag your image and authenticate.
+
+docker tag myapp myusername/myapp:latest
+docker login
+docker push myusername/myapp:latest
+Complete Docker Workflow
+Command	Docker CLI	Docker Daemon
+docker build	Sends build API request	Builds the image
+docker run	Sends container creation and start requests	Creates and starts the container
+docker push	Sends push API request	Uploads the image to the registry
+⭐ Key Point
+Docker CLI → Docker Engine REST API → Docker Daemon
+
+This communication pattern is used for all three commands.
+
+Build: Image is created.
+Run: Container is created and started.
+Push: Image is uploaded to a registry.
+Remember: docker push uploads the image, not the running container.
